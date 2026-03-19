@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 30% 8%;
+    --foreground: 210 20% 95%;
+
+    --card: 220 25% 12%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 220 25% 12%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 210 20% 95%;
+    --primary-foreground: 220 30% 8%;
+
+    --secondary: 220 20% 18%;
+    --secondary-foreground: 210 20% 85%;
+
+    --muted: 220 20% 18%;
+    --muted-foreground: 215 15% 55%;
+
+    --accent: 38 45% 59%;
+    --accent-foreground: 220 30% 8%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 15% 22%;
+    --input: 220 15% 22%;
+    --ring: 38 45% 59%;
+
+    --radius: 0.5rem;
+
+    --glass-bg: 220 25% 15%;
+    --glass-border: 210 30% 30%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* ── Liquid Glass ── */
+.glass {
+  background: linear-gradient(
+    135deg,
+    hsla(210, 30%, 100%, 0.06) 0%,
+    hsla(210, 30%, 100%, 0.02) 100%
+  );
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid hsla(210, 40%, 100%, 0.1);
+  box-shadow:
+    0 8px 32px hsla(220, 30%, 0%, 0.4),
+    inset 0 1px 0 hsla(210, 40%, 100%, 0.12),
+    inset 0 -1px 0 hsla(210, 40%, 100%, 0.04);
+}
+
+.glass-strong {
+  background: linear-gradient(
+    135deg,
+    hsla(210, 30%, 100%, 0.1) 0%,
+    hsla(210, 30%, 100%, 0.04) 100%
+  );
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  border: 1px solid hsla(210, 40%, 100%, 0.15);
+  box-shadow:
+    0 20px 60px hsla(220, 30%, 0%, 0.5),
+    inset 0 1px 0 hsla(210, 40%, 100%, 0.18),
+    inset 0 -1px 0 hsla(210, 40%, 100%, 0.06);
+}
+
+.glass-accent {
+  background: linear-gradient(
+    135deg,
+    hsla(38, 45%, 59%, 0.12) 0%,
+    hsla(38, 45%, 59%, 0.04) 100%
+  );
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid hsla(38, 45%, 59%, 0.2);
+  box-shadow:
+    0 8px 32px hsla(38, 45%, 59%, 0.1),
+    inset 0 1px 0 hsla(38, 45%, 59%, 0.2);
+}
+
+/* ── Background orbs ── */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.25;
+}
+
+/* ── Timeline ── */
+.timeline-line {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    hsla(38, 45%, 59%, 0.5),
+    transparent
+  );
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: hsl(var(--background)); }
+::-webkit-scrollbar-thumb {
+  background: hsla(38, 45%, 59%, 0.4);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsla(38, 45%, 59%, 0.7);
+}
